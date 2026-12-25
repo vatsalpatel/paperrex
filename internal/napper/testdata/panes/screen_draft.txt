@@ -1,0 +1,7 @@
+● The cart total now includes tax.
+
+──────────────────────────────────────────────────────────────────────
+❯ also round it to
+──────────────────────────────────────────────────────────────────────
+  demo@laptop ~/shop (main) | Opus
+  ⏵⏵ auto mode on (shift+tab to cycle)

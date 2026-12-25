@@ -1,0 +1,9 @@
+● The cart total now includes tax.
+
+──────────────────────────────────────────────────────────────────────
+  Pick a theme
+  1. Dark
+  2. Light
+──────────────────────────────────────────────────────────────────────
+  demo@laptop ~/shop (main) | Opus
+  ⏵⏵ auto mode on (shift+tab to cycle)

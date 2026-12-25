@@ -1,0 +1,1 @@
+{"last_exit":null,"child":{"pid":89,"user_id":501,"name":"login"},"foreground":{"pid":100,"user_id":501,"name":"9.9.9","argv0":"claude","cwd":"/Users/demo/shop"},"ancestors":[{"pid":90,"user_id":501,"name":"fish","argv0":"-fish"},{"pid":89,"user_id":501,"name":"login"}]}
