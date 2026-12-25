@@ -122,7 +122,7 @@ A small full-screen program in the pane:
 - **Unread survives a nap.** If Claude finished and nobody looked since, the sleeping screen reports `state=done` until the pane first gains focus, then `idle`. Rex keeps saying `done` after a look, so paperrex compares it with `looked.json`. A look shorter than the check interval can leave a tab marked unread.
 - It reports its own resume record over OSC 7577 (`prx sleep <record>`), so a Rex server restart brings back the sleeping screen. That needs a trust rule for `prx` in `init.lua`. `prx doctor` checks the rule and prints the lines to add. The rule is under "Checked on 2026-12-24".
 - `s` drops to a plain shell. The nap record stays, so `prx wake` still works from there.
-- Auto mode: wake when the pane gains focus, using terminal focus reporting (DECSET 1004). It ignores focus until the pane has lost it once, because Rex reports the current state right away. The pane has to keep the focus for half a second, so flicking past a tab doesn't wake it.
+- Auto mode: wake when the pane gains focus, using terminal focus reporting (DECSET 1004). Focus within the first second doesn't count, because Rex reports the current state right away. Any later focus means somebody arrived. The pane has to keep the focus for half a second, so flicking past a tab doesn't wake it.
 
 **It has to be small**, because every sleeping tab runs one. The numbers are real memory, measured with `footprint`.
 
@@ -153,7 +153,7 @@ Rex 1.0.1 and Claude Code 2.1.357/2.1.358 on macOS. The focus and trust-rule che
 
 **Focus reporting works in a Rex pane.** A program that sends `CSI ? 1004 h` shows up as `focus_event` in the `modes` block method. Rex answers straight away with the current state (`CSI O` when the pane isn't focused), then sends `CSI I` and `CSI O` for each `focus` event a client sends through `block.event`. Two things to know for auto mode:
 
-- That first answer means a sleeping screen started in a focused pane may get `CSI I` at once. Auto mode has to ignore focus until it has seen a focus-out.
+- That first answer means a sleeping screen started in a focused pane may get `CSI I` at once. Auto mode has to ignore that one. It can't wait for a focus-out instead: a tab that never had the focus gets only a `CSI I` on the first visit.
 - Switching the active window with the CLI, with no app attached, sent nothing. Focus comes from the app. The Rex app sends both on every tab switch, checked by hand on 2026-12-25.
 
 **The trust rule for `prx sleep`:**

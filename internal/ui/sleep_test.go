@@ -56,7 +56,7 @@ func FuzzKeys(f *testing.F) {
 func TestVisit(t *testing.T) {
 	at := time.Unix(100, 0)
 	due := func(events ...bool) (time.Time, bool) {
-		var v visit
+		v := visit{started: at}
 		for i, in := range events {
 			v.focus(in, at.Add(time.Duration(i)*time.Second))
 		}
@@ -69,6 +69,11 @@ func TestVisit(t *testing.T) {
 	}
 	if when, ok := due(false, true, false, true); !ok || !when.Equal(at.Add(3*time.Second+focusDelay)) {
 		t.Errorf("came back: %v %v", when, ok)
+	}
+	v := visit{started: at}
+	v.focus(true, at.Add(time.Minute))
+	if when, ok := v.due(); !ok || !when.Equal(at.Add(time.Minute+focusDelay)) {
+		t.Errorf("first visit, with no focus-out before it: %v %v", when, ok)
 	}
 }
 

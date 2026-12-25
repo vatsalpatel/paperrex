@@ -38,7 +38,7 @@ func (m Sleep) Run() (Choice, error) {
 	defer out.WriteString(leaveScreen)
 
 	var keys keyReader
-	var seen visit
+	seen := visit{started: time.Now()}
 	buf := make([]byte, 1024)
 	shown := ""
 	for {

@@ -47,17 +47,23 @@ type Sleep struct {
 // Flicking past a tab shouldn't start an agent.
 const focusDelay = 500 * time.Millisecond
 
+// Rex reports the current focus when the screen starts. Focus that comes later
+// means somebody arrived.
+const settleTime = time.Second
+
 // visit decides when a pane has been looked at for long enough to wake.
 type visit struct {
-	// left is false until the pane has been seen without focus. Rex reports the
-	// current state at the start, which would wake a pane that is on screen.
+	started time.Time
+	// left is false while the pane has been on screen since the start. Rex
+	// doesn't always report a focus-out first: a tab that never had the focus
+	// gets only a focus-in.
 	left    bool
 	focused bool
 	since   time.Time
 }
 
 func (v *visit) focus(in bool, now time.Time) {
-	if !in {
+	if !in || now.Sub(v.started) >= settleTime {
 		v.left = true
 	}
 	v.focused, v.since = in, now
